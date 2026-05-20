@@ -1,59 +1,25 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# [cite_start]NB1 Project - Web2 Assignment [cite: 1, 2]
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
 
-## About Laravel
+## About The Project
+[cite_start]This project is a comprehensive Laravel-based web application that manages and displays data regarding Hungarian football[cite: 13, 62]. [cite_start]It demonstrates modern web development practices including responsive design, robust authentication, database management, and cloud deployment[cite: 12, 32, 75, 293]. 
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Key Features
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+* [cite_start]**Responsive & Dynamic UI:** The frontend is built using Tailwind CSS, automatically configured via Laravel Breeze[cite: 14, 15, 17]. [cite_start]It utilizes Blade components (`x-app-layout`, `x-guest-layout`) for a dynamic layout design[cite: 30]. [cite_start]The landing page features a modern hero section and responsive feature cards using SVG icons[cite: 66, 69, 71].
+* [cite_start]**Authentication & Role Management:** Standard authentication (login, register, logout) is handled by Laravel Breeze[cite: 34, 35]. [cite_start]Users are categorized into three database-level roles: Visitor, Registered Visitor (default upon registration), and Admin[cite: 41, 49, 51, 52].
+* [cite_start]**Relational Database & ORM:** The database consists of linked tables for Clubs (`klubok`), Positions (`posztok`), and Players (`labdarugok`) using foreign keys[cite: 82, 83, 84]. [cite_start]It is populated with over 300 player records using Laravel Seeders[cite: 88]. [cite_start]Data is queried efficiently using Eloquent ORM's Eager Loading to prevent N+1 query issues[cite: 91, 100, 103].
+* [cite_start]**Messaging System:** Visitors can send messages to the site owners via a Contact form, which includes strict server-side validation before saving to the database[cite: 114, 115, 132]. [cite_start]Authenticated users have access to a secure "Messages" menu where they can view their sent messages in reverse chronological order[cite: 148, 149].
+* [cite_start]**Data Visualization:** The application integrates the Chart.js library to render a dynamic bar chart that displays the total number of players per club[cite: 193, 194].
+* [cite_start]**Secure Admin CRUD:** Administrators have exclusive access to a CRUD (Create, Read, Update, Delete) interface to manage football clubs[cite: 229, 230, 231]. [cite_start]This is heavily protected by a custom `AdminMiddleware` that hides the menu items and blocks unauthorized route access[cite: 268, 270]. [cite_start]Safe deletion is ensured by catching foreign key exceptions if a club still has associated players[cite: 261, 262].
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Tech Stack
+* [cite_start]**Backend:** PHP, Laravel Framework, Eloquent ORM [cite: 16, 77, 92]
+* [cite_start]**Frontend:** Tailwind CSS, Blade Templates, Chart.js [cite: 15, 23, 193]
+* [cite_start]**Database:** MySQL [cite: 297]
 
-## Learning Laravel
-
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
-
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
-
-## Laravel Sponsors
-
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
-
-### Premium Partners
-
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
-
-## Contributing
-
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
-
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+## Deployment
+[cite_start]Due to the limitations of free PaaS hosting tiers, the application utilizes a hybrid deployment strategy[cite: 294]:
+* [cite_start]**Database:** Hosted on Railway.app configured on a public network[cite: 297, 301].
+* [cite_start]**Application:** The Laravel code is deployed from GitHub to Koyeb[cite: 305]. 
+* [cite_start]**Configuration:** The two services are connected via environment variables securely stored in Koyeb[cite: 315]. [cite_start]Database migrations and initial seeding were executed directly via the Koyeb shell[cite: 321].
